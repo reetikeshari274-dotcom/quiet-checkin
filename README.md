@@ -79,5 +79,9 @@ See developer.atlassian.com/platform/forge/ for documentation and tutorials expl
 
 See Get help for how to get help and provide feedback.
 
+## Demo Video
+
+- [Watch the Quiet Check-In demo on YouTube](https://youtu.be/xoguHH0h61s)
+
 Built For
 Codegeist 2026 by Reeti Keshari
