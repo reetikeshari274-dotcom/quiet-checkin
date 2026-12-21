@@ -1,0 +1,24 @@
+modules:
+  jira:issuePanel:
+    - key: quiet-checkin-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: quiet-checkin
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/36e99365-b227-4f6f-8fd3-05b9af2fe0cf
