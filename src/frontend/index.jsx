@@ -4,13 +4,22 @@ import ForgeReconciler, {
   Text,
   TextArea,
   Textfield,
+  Label,
   Button,
   Stack,
   Inline,
   SectionMessage,
   Badge,
 } from '@forge/react';
+
 const STATUS_OPTIONS = ['On it', 'Need a hand', 'Blocked', 'Done'];
+
+const STATUS_APPEARANCE = {
+  'On it': 'inprogress',
+  'Need a hand': 'moved',
+  Blocked: 'removed',
+  Done: 'added',
+};
 
 const App = () => {
   const [issueKey, setIssueKey] = useState('');
@@ -72,7 +81,7 @@ const App = () => {
     <Stack space="space.150">
       <Inline space="space.100" alignBlock="center">
         <Text weight="bold">Quiet Check-In</Text>
-        <Badge appearance="added">{status}</Badge>
+        <Badge appearance={STATUS_APPEARANCE[status] || 'default'}>{status}</Badge>
       </Inline>
 
       <Inline space="space.100">
@@ -87,19 +96,25 @@ const App = () => {
         ))}
       </Inline>
 
-      <TextArea
-        label="What changed since last time?"
-        placeholder="One plain-English line so the next person doesn't have to ask..."
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
-      />
+      <Stack space="space.050">
+        <Label labelFor="quiet-note">What changed since last time?</Label>
+        <TextArea
+          id="quiet-note"
+          placeholder="One plain-English line so the next person doesn't have to ask..."
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+        />
+      </Stack>
 
-      <Textfield
-        label="Open question waiting on a human"
-        placeholder="Optional: what decision or reply is blocking this?"
-        value={question}
-        onChange={(e) => setQuestion(e.target.value)}
-      />
+      <Stack space="space.050">
+        <Label labelFor="quiet-question">Open question waiting on a human</Label>
+        <Textfield
+          id="quiet-question"
+          placeholder="Optional: what decision or reply is blocking this?"
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+        />
+      </Stack>
 
       <Inline space="space.100" alignBlock="center">
         <Button appearance="primary" isDisabled={saving} onClick={handleSave}>
