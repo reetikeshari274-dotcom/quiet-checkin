@@ -1,39 +1,84 @@
-# Forge Hello World
+Markdown
+# Quiet Check-In
 
-This project contains a Forge app written in Javascript that displays `Hello World!` in a Jira issue panel. 
+> *No noisy comment threads. No "just checking in" meetings. Just one calm line inside every Jira issue.*
 
-See [developer.atlassian.com/platform/forge/](https://developer.atlassian.com/platform/forge) for documentation and tutorials explaining Forge.
+**Quiet Check-In** is a lightweight, asynchronous status panel built natively on **Atlassian Forge** for **Codegeist 2026**. It lives right inside your Jira issues so teammates can answer two questions at a single glance:
 
-## Requirements
+1. **What changed since last time?**
+2. **What single decision or reply is blocking this?**
 
-See [Set up Forge](https://developer.atlassian.com/platform/forge/set-up-forge/) for instructions to get set up.
+---
 
-## Quick start
+## What It Does
 
-- Modify your app frontend by editing the `src/frontend/index.jsx` file.
+- **One-Click Status Pills:** Set an issue to `On it`, `Need a hand`, `Blocked`, or `Done` with live color-coded badges.
+- **Last-Seen Catch-Up Note:** One plain-English line so the next person doesn't have to scroll through comments or ask for an update.
+- **Open Question Field:** Highlight the exact blocker or human reply needed to move forward.
+- **Per-Issue Persistence:** Powered by Atlassian **Forge KVS** (`@forge/kvs`), storing state safely per issue key (`checkin:${issueKey}`) with automatic `Updated:` timestamps.
+- **Instant Save & Clear:** Update in seconds or wipe cleanly when handing off or closing an issue.
 
-- Modify your app backend by editing the `src/resolvers/index.js` file to define resolver functions. See [Forge resolvers](https://developer.atlassian.com/platform/forge/runtime-reference/custom-ui-resolver/) for documentation on resolver functions.
+---
 
-- Build and deploy your app by running:
-```
+## How It Works
+
+```text
+Jira Issue Panel (src/frontend/index.jsx)
+   │  invoke('getCheckin' / 'saveCheckin' / 'clearCheckin', { issueKey })
+   ▼
+Forge Resolver (src/resolvers/index.js)
+   │  kvs.get / kvs.set / kvs.delete  (`checkin:${issueKey}`)
+   ▼
+Atlassian Forge KVS (storage:app scope)
+Tech Stack
+Platform: Atlassian Forge (jira:issuePanel)
+
+Frontend: React, @forge/react (UI Kit)
+
+Bridge: @forge/bridge (invoke, view.getContext)
+
+Backend & Storage: @forge/resolver, @forge/kvs
+
+Requirements
+See Set up Forge for instructions to get set up with the Forge CLI and an Atlassian developer site.
+
+Quick Start
+Install dependencies:
+
+Bash
+npm install
+Customize the app:
+
+Frontend UI: edit src/frontend/index.jsx.
+
+Backend resolvers: edit src/resolvers/index.js. See Forge resolvers for documentation on resolver functions.
+
+Build and deploy your app:
+
+Bash
 forge deploy
-```
+Install your app in an Atlassian site:
 
-- Install your app in an Atlassian site by running:
-```
-forge install
-```
+Bash
+forge install --upgrade
+(Select Jira and confirm the storage:app scope when prompted.)
 
-- Develop your app by running `forge tunnel` to proxy invocations locally:
-```
+Develop locally with tunneling:
+Run forge tunnel to proxy invocations locally while developing:
+
+Bash
 forge tunnel
-```
+Notes
+Use the forge deploy command when you want to persist code changes.
 
-### Notes
-- Use the `forge deploy` command when you want to persist code changes.
-- Use the `forge install` command when you want to install the app on a new site.
-- Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
+Use the forge install command when you want to install the app on a new site (and --upgrade whenever new scopes like storage:app are added).
 
-## Support
+Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
 
-See [Get help](https://developer.atlassian.com/platform/forge/get-help/) for how to get help and provide feedback.
+Support & Documentation
+See developer.atlassian.com/platform/forge/ for documentation and tutorials explaining Forge.
+
+See Get help for how to get help and provide feedback.
+
+Built For
+Codegeist 2026 by Reeti Keshari
