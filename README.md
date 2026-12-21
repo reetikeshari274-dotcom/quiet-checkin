@@ -1,4 +1,3 @@
-Markdown
 # Quiet Check-In
 
 > *No noisy comment threads. No "just checking in" meetings. Just one calm line inside every Jira issue.*
@@ -30,6 +29,15 @@ Forge Resolver (src/resolvers/index.js)
    │  kvs.get / kvs.set / kvs.delete  (`checkin:${issueKey}`)
    ▼
 Atlassian Forge KVS (storage:app scope)
+```text
+Jira Issue Panel (src/frontend/index.jsx)
+   │  invoke('getCheckin' / 'saveCheckin' / 'clearCheckin', { issueKey })
+   ▼
+Forge Resolver (src/resolvers/index.js)
+   │  kvs.get / kvs.set / kvs.delete  (`checkin:${issueKey}`)
+   ▼
+Atlassian Forge KVS (storage:app scope)
+```
 Tech Stack
 Platform: Atlassian Forge (jira:issuePanel)
 
